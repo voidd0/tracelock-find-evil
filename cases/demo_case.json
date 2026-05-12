@@ -1,0 +1,82 @@
+{
+  "case_id": "demo-ir-001",
+  "source": "synthetic defensive training case",
+  "ground_truth": [
+    "password_spray",
+    "vpn_success_after_spray",
+    "persistence_task_created",
+    "suspicious_archive_staged"
+  ],
+  "events": [
+    {
+      "id": "evt-001",
+      "ts": "2026-05-12T02:14:12Z",
+      "host": "edge-vpn-01",
+      "type": "auth_fail",
+      "user": "mira",
+      "source_ip": "198.51.100.44",
+      "detail": "failed vpn login"
+    },
+    {
+      "id": "evt-002",
+      "ts": "2026-05-12T02:14:21Z",
+      "host": "edge-vpn-01",
+      "type": "auth_fail",
+      "user": "daniel",
+      "source_ip": "198.51.100.44",
+      "detail": "failed vpn login"
+    },
+    {
+      "id": "evt-003",
+      "ts": "2026-05-12T02:14:34Z",
+      "host": "edge-vpn-01",
+      "type": "auth_fail",
+      "user": "ops-shared",
+      "source_ip": "198.51.100.44",
+      "detail": "failed vpn login"
+    },
+    {
+      "id": "evt-004",
+      "ts": "2026-05-12T02:16:02Z",
+      "host": "edge-vpn-01",
+      "type": "auth_success",
+      "user": "ops-shared",
+      "source_ip": "198.51.100.44",
+      "detail": "vpn login succeeded after repeated failures"
+    },
+    {
+      "id": "evt-005",
+      "ts": "2026-05-12T02:19:48Z",
+      "host": "win-finance-04",
+      "type": "process",
+      "user": "ops-shared",
+      "process": "powershell.exe",
+      "detail": "powershell -enc SQBFAFgA..."
+    },
+    {
+      "id": "evt-006",
+      "ts": "2026-05-12T02:21:11Z",
+      "host": "win-finance-04",
+      "type": "scheduled_task",
+      "user": "ops-shared",
+      "task": "WindowsUpdateSync",
+      "detail": "scheduled task created, runs powershell at user logon"
+    },
+    {
+      "id": "evt-007",
+      "ts": "2026-05-12T02:25:31Z",
+      "host": "win-finance-04",
+      "type": "file_create",
+      "path": "C:\\\\ProgramData\\\\cache\\\\reports.7z",
+      "detail": "large archive created under ProgramData cache"
+    },
+    {
+      "id": "evt-008",
+      "ts": "2026-05-12T02:27:04Z",
+      "host": "win-finance-04",
+      "type": "network",
+      "dest": "203.0.113.19:443",
+      "detail": "short outbound tls session after archive creation"
+    }
+  ]
+}

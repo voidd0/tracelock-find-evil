@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceLock · defensive evidence loop</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <a href="https://voiddo.com" class="brand">tracelock</a>
+    <nav>
+      <a href="#case">case</a>
+      <a href="#findings">findings</a>
+      <a href="#integrity">integrity</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FIND EVIL! defensive build · vøiddo</p>
+        <h1>an incident agent that refuses unsupported claims.</h1>
+        <p class="lead">TraceLock reads case events, forms findings, runs a correction pass, and keeps every conclusion tied to exact evidence.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/voidd0/tracelock-find-evil">public repo</a>
+          <a class="secondary" href="docs/accuracy-report.md">accuracy report</a>
+        </div>
+      </div>
+      <aside class="panel">
+        <span>precision</span><strong id="precision">1.0</strong>
+        <span>recall</span><strong id="recall">1.0</strong>
+        <span>case writes</span><strong>none</strong>
+      </aside>
+    </section>
+
+    <section id="case" class="band">
+      <p class="eyebrow">case trace</p>
+      <h2>eight events, four ground-truth findings.</h2>
+      <div id="events" class="grid"></div>
+    </section>
+
+    <section id="findings" class="band">
+      <p class="eyebrow">agent output</p>
+      <h2>confirmed findings carry hashes.</h2>
+      <div id="findingsList" class="findings"></div>
+    </section>
+
+    <section id="integrity" class="band dark">
+      <p class="eyebrow">guardrail</p>
+      <h2>no destructive tools are exposed in this harness.</h2>
+      <p>the point is not to make the model promise caution. the point is to remove unsafe tools, log every step, and make evidence traceable.</p>
+    </section>
+  </main>
+  <footer>Built by vøiddo — a small studio shipping AI-flavoured products, free dev tools, Chrome extensions and weird browser games.</footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
