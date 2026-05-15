@@ -1,0 +1,87 @@
+{
+  "incident_id": "splunk-demo-001",
+  "title": "Suspicious Okta admin reset followed by AWS access spike",
+  "alert": {
+    "source": "ESCU notable",
+    "severity": "high",
+    "first_seen": "2026-05-12T08:14:00Z",
+    "owner": "secops-primary"
+  },
+  "events": [
+    {
+      "id": "spl-001",
+      "ts": "2026-05-12T08:11:22Z",
+      "kind": "okta_admin_reset",
+      "identity": "daniel@acme.test",
+      "actor": "helpdesk-temp",
+      "summary": "Okta password reset for Daniel by temporary helpdesk account",
+      "host": "okta",
+      "risk": "high"
+    },
+    {
+      "id": "spl-002",
+      "ts": "2026-05-12T08:13:02Z",
+      "kind": "okta_mfa_factor_change",
+      "identity": "daniel@acme.test",
+      "actor": "helpdesk-temp",
+      "summary": "MFA factor changed minutes after password reset",
+      "host": "okta",
+      "risk": "high"
+    },
+    {
+      "id": "spl-003",
+      "ts": "2026-05-12T08:15:41Z",
+      "kind": "aws_console_login",
+      "identity": "daniel@acme.test",
+      "actor": "daniel@acme.test",
+      "summary": "AWS console login from unfamiliar ASN",
+      "host": "aws-prod",
+      "risk": "medium"
+    },
+    {
+      "id": "spl-004",
+      "ts": "2026-05-12T08:17:09Z",
+      "kind": "aws_iam_access_key_created",
+      "identity": "daniel@acme.test",
+      "actor": "daniel@acme.test",
+      "summary": "New IAM access key created for Daniel's automation role",
+      "host": "aws-prod",
+      "risk": "high"
+    },
+    {
+      "id": "spl-005",
+      "ts": "2026-05-12T08:18:27Z",
+      "kind": "s3_listing_spike",
+      "identity": "daniel@acme.test",
+      "actor": "daniel@acme.test",
+      "summary": "Rapid S3 bucket enumeration across finance and hr prefixes",
+      "host": "aws-prod",
+      "risk": "high"
+    },
+    {
+      "id": "spl-006",
+      "ts": "2026-05-12T08:20:03Z",
+      "kind": "slack_message",
+      "identity": "daniel@acme.test",
+      "actor": "daniel@acme.test",
+      "summary": "Daniel reports he is on a flight and did not request account help",
+      "host": "slack",
+      "risk": "medium"
+    },
+    {
+      "id": "spl-007",
+      "ts": "2026-05-12T08:22:15Z",
+      "kind": "edr_process",
+      "identity": "daniel@acme.test",
+      "actor": "system",
+      "summary": "No suspicious endpoint process found on Daniel laptop in the last hour",
+      "host": "edr-daniel-mbp",
+      "risk": "low"
+    }
+  ],
+  "ground_truth": [
+    "account_takeover_chain",
+    "cloud_access_persistence",
+    "user_denial_corrob"
+  ]
+}
