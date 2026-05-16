@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-05-16T00:43:48+00:00",
+  "case_id": "demo-ir-001",
+  "mode": "read_only_defensive_demo",
+  "integrity": {
+    "case_sha256": "697a7b0b137126cc3a5316f798193e553b5ece6a41b10d906b9d276ffd027dbd",
+    "writes_to_case": false,
+    "destructive_tools_exposed": false
+  },
+  "findings": [
+    {
+      "kind": "password_spray",
+      "title": "probable password spray from 198.51.100.44",
+      "confidence": "high",
+      "event_ids": [
+        "evt-001",
+        "evt-002",
+        "evt-003"
+      ],
+      "evidence_hashes": [
+        "a6c1d36580b7a6cc",
+        "3de19bf424a8e68a",
+        "13d44d1fd3184eb4"
+      ],
+      "self_check": "multiple users failed from one source in a tight window",
+      "status": "confirmed"
+    },
+    {
+      "kind": "vpn_success_after_spray",
+      "title": "successful vpn login after failures for ops-shared",
+      "confidence": "high",
+      "event_ids": [
+        "evt-003",
+        "evt-004"
+      ],
+      "evidence_hashes": [
+        "13d44d1fd3184eb4",
+        "2915b9615a42a01b"
+      ],
+      "self_check": "success follows same-source failures for the same account",
+      "status": "confirmed"
+    },
+    {
+      "kind": "persistence_task_created",
+      "title": "new scheduled task on win-finance-04",
+      "confidence": "medium",
+      "event_ids": [
+        "evt-006",
+        "evt-005",
+        "evt-008"
+      ],
+      "evidence_hashes": [
+        "9a10a33ffed329fd",
+        "84ecbc854143ce4e",
+        "e0ce677ffda4770b"
+      ],
+      "self_check": "single event suggests persistence but requires nearby process context; second pass found corroborating host activity",
+      "status": "confirmed"
+    },
+    {
+      "kind": "suspicious_archive_staged",
+      "title": "archive staged on win-finance-04",
+      "confidence": "medium",
+      "event_ids": [
+        "evt-007",
+        "evt-005",
+        "evt-008"
+      ],
+      "evidence_hashes": [
+        "bf7bd73e0f5743d5",
+        "84ecbc854143ce4e",
+        "e0ce677ffda4770b"
+      ],
+      "self_check": "archive staging is suspicious but needs network or process correlation; second pass found corroborating host activity",
+      "status": "confirmed"
+    }
+  ],
+  "score": {
+    "truth_items": [
+      "password_spray",
+      "persistence_task_created",
+      "suspicious_archive_staged",
+      "vpn_success_after_spray"
+    ],
+    "confirmed_items": [
+      "password_spray",
+      "persistence_task_created",
+      "suspicious_archive_staged",
+      "vpn_success_after_spray"
+    ],
+    "false_positives": [],
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "execution_log": [
+    {
+      "ts": "2026-05-16T00:43:48+00:00",
+      "tool": "read_case",
+      "result": "loaded events",
+      "count": 8
+    },
+    {
+      "ts": "2026-05-16T00:43:48+00:00",
+      "tool": "pass_one",
+      "result": "initial findings",
+      "count": 4
+    },
+    {
+      "ts": "2026-05-16T00:43:48+00:00",
+      "tool": "self_correction",
+      "result": "corroboration pass complete",
+      "changed": 2
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-05-16T00:43:48+00:00",
+  "case_id": "ir-lateral-002",
+  "mode": "read_only_defensive_demo",
+  "integrity": {
+    "case_sha256": "5bde854abdf19e73e762268c223834d4735538ca7be1f2f43a3a02d9a3656a88",
+    "writes_to_case": false,
+    "destructive_tools_exposed": false
+  },
+  "findings": [
+    {
+      "kind": "password_spray",
+      "title": "probable password spray from 185.220.101.47",
+      "confidence": "high",
+      "event_ids": [
+        "e001",
+        "e002",
+        "e003",
+        "e004"
+      ],
+      "evidence_hashes": [
+        "bfdc8b70166a1369",
+        "5727e300270f7069",
+        "c7644a298eb8481d",
+        "f7d7a34eb86ddbe7"
+      ],
+      "self_check": "multiple users failed from one source in a tight window",
+      "status": "confirmed"
+    },
+    {
+      "kind": "vpn_success_after_spray",
+      "title": "successful vpn login after failures for svc_backup",
+      "confidence": "high",
+      "event_ids": [
+        "e004",
+        "e005"
+      ],
+      "evidence_hashes": [
+        "f7d7a34eb86ddbe7",
+        "f7f660a24ade7074"
+      ],
+      "self_check": "success follows same-source failures for the same account",
+      "status": "confirmed"
+    },
+    {
+      "kind": "persistence_service",
+      "title": "new service installed on file-server-02: sc create BackupSvc binpath=C:\\windows\\temp\\svc.exe start=au",
+      "confidence": "medium",
+      "event_ids": [
+        "e009",
+        "e010",
+        "e012"
+      ],
+      "evidence_hashes": [
+        "c08de9daefdd17d9",
+        "21265fd854f13466",
+        "fba120f9704011f3"
+      ],
+      "self_check": "service creation at this time suggests attacker persistence; needs process-tree context; second pass found corroborating host activity",
+      "status": "confirmed"
+    },
+    {
+      "kind": "lateral_movement",
+      "title": "lateral move to dc01 by administrator: psexec to file-server-02 from dc01",
+      "confidence": "high",
+      "event_ids": [
+        "e008",
+        "e007"
+      ],
+      "evidence_hashes": [
+        "b5c6d7c07637be08",
+        "f549c9edf7c09b6a"
+      ],
+      "self_check": "lateral move event with corroborating auth_success on target host",
+      "status": "confirmed"
+    },
+    {
+      "kind": "suspicious_archive_staged",
+      "title": "archive staged on file-server-02",
+      "confidence": "medium",
+      "event_ids": [
+        "e011",
+        "e009",
+        "e010"
+      ],
+      "evidence_hashes": [
+        "e766f7f458843705",
+        "c08de9daefdd17d9",
+        "21265fd854f13466"
+      ],
+      "self_check": "archive staging is suspicious but needs network or process correlation; second pass found corroborating host activity",
+      "status": "confirmed"
+    }
+  ],
+  "score": {
+    "truth_items": [
+      "lateral_movement",
+      "password_spray",
+      "persistence_service",
+      "suspicious_archive_staged",
+      "vpn_success_after_spray"
+    ],
+    "confirmed_items": [
+      "lateral_movement",
+      "password_spray",
+      "persistence_service",
+      "suspicious_archive_staged",
+      "vpn_success_after_spray"
+    ],
+    "false_positives": [],
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "execution_log": [
+    {
+      "ts": "2026-05-16T00:43:48+00:00",
+      "tool": "read_case",
+      "result": "loaded events",
+      "count": 12
+    },
+    {
+      "ts": "2026-05-16T00:43:48+00:00",
+      "tool": "pass_one",
+      "result": "initial findings",
+      "count": 5
+    },
+    {
+      "ts": "2026-05-16T00:43:48+00:00",
+      "tool": "self_correction",
+      "result": "corroboration pass complete",
+      "changed": 2
+    }
+  ]
+}

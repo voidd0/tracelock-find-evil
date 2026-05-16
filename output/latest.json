@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-12T18:02:50+00:00",
+  "generated_at": "2026-05-12T20:23:52+00:00",
   "case_id": "demo-ir-001",
   "mode": "read_only_defensive_demo",
   "integrity": {
@@ -95,19 +95,19 @@
   },
   "execution_log": [
     {
-      "ts": "2026-05-12T18:02:50+00:00",
+      "ts": "2026-05-12T20:23:52+00:00",
       "tool": "read_case",
       "result": "loaded events",
       "count": 8
     },
     {
-      "ts": "2026-05-12T18:02:50+00:00",
+      "ts": "2026-05-12T20:23:52+00:00",
       "tool": "pass_one",
       "result": "initial findings",
       "count": 4
     },
     {
-      "ts": "2026-05-12T18:02:50+00:00",
+      "ts": "2026-05-12T20:23:52+00:00",
       "tool": "self_correction",
       "result": "corroboration pass complete",
       "changed": 2

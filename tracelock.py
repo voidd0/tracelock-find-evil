@@ -80,6 +80,30 @@ def pass_one(case: dict) -> tuple[list[dict], list[dict]]:
             by_id
         ))
 
+    services = [e for e in events if e.get("type") == "service_create"]
+    for svc in services:
+        findings.append(finding(
+            "persistence_service",
+            f"new service installed on {svc.get('host')}: {svc.get('detail', '')[:60]}",
+            "medium",
+            [svc["id"]],
+            "service creation at this time suggests attacker persistence; needs process-tree context",
+            by_id
+        ))
+
+    lateral = [e for e in events if e.get("type") == "lateral_move"]
+    for lat in lateral:
+        auth_corr = [e for e in events if e.get("type") == "auth_success" and e.get("host") == lat.get("host")]
+        base_ids = [lat["id"]] + [a["id"] for a in auth_corr[:1]]
+        findings.append(finding(
+            "lateral_movement",
+            f"lateral move to {lat.get('host')} by {lat.get('user')}: {lat.get('detail', '')[:60]}",
+            "high" if auth_corr else "medium",
+            base_ids,
+            "lateral move event with corroborating auth_success on target host" if auth_corr else "lateral move event; no auth_success corroboration yet",
+            by_id
+        ))
+
     archives = [e for e in events if e.get("type") == "file_create" and str(e.get("path", "")).lower().endswith((".7z", ".zip", ".rar"))]
     for a in archives:
         findings.append(finding(
@@ -112,7 +136,7 @@ def self_correct(case: dict, findings: list[dict], logs: list[dict]) -> list[dic
         nearby = []
         if host:
             for e in by_host[host]:
-                if e["id"] not in f["event_ids"] and e.get("type") in ("process", "network", "auth_success"):
+                if e["id"] not in f["event_ids"] and e.get("type") in ("process", "network", "auth_success", "lateral_move", "service_create"):
                     nearby.append(e["id"])
         if nearby:
             f = dict(f)
