@@ -1,0 +1,97 @@
+{
+  "incident_id": "splunk-ransomware-002",
+  "title": "Ransomware staging: shadow copy deletion followed by mass file encryption and C2 beacon",
+  "alert": {
+    "source": "ESCU notable — endpoint_ransomware_behavior",
+    "severity": "critical",
+    "first_seen": "2026-05-14T02:17:00Z",
+    "owner": "secops-primary"
+  },
+  "events": [
+    {
+      "id": "rw-001",
+      "ts": "2026-05-14T02:14:03Z",
+      "kind": "edr_vssadmin_delete",
+      "identity": "WKSTN-FINANCE-04",
+      "actor": "svc_backup_agent",
+      "summary": "vssadmin.exe delete shadows /all executed under service account context",
+      "host": "WKSTN-FINANCE-04",
+      "risk": "critical"
+    },
+    {
+      "id": "rw-002",
+      "ts": "2026-05-14T02:14:31Z",
+      "kind": "edr_bcdedit_recovery_off",
+      "identity": "WKSTN-FINANCE-04",
+      "actor": "svc_backup_agent",
+      "summary": "bcdedit.exe /set {default} recoveryenabled no — boot recovery disabled",
+      "host": "WKSTN-FINANCE-04",
+      "risk": "critical"
+    },
+    {
+      "id": "rw-003",
+      "ts": "2026-05-14T02:15:09Z",
+      "kind": "edr_process_spawn",
+      "identity": "WKSTN-FINANCE-04",
+      "actor": "svc_backup_agent",
+      "summary": "Unknown PE spawned from %TEMP%\\update_helper.exe, parent is svchost.exe",
+      "host": "WKSTN-FINANCE-04",
+      "risk": "high"
+    },
+    {
+      "id": "rw-004",
+      "ts": "2026-05-14T02:15:22Z",
+      "kind": "network_dns_c2_beacon",
+      "identity": "WKSTN-FINANCE-04",
+      "actor": "update_helper.exe",
+      "summary": "Rapid DNS queries to newly registered domain xn--update-cdn-p2f.com (registered 3 days ago)",
+      "host": "WKSTN-FINANCE-04",
+      "risk": "high"
+    },
+    {
+      "id": "rw-005",
+      "ts": "2026-05-14T02:16:41Z",
+      "kind": "edr_file_extension_mass_rename",
+      "identity": "WKSTN-FINANCE-04",
+      "actor": "update_helper.exe",
+      "summary": "347 files renamed with .locked extension in C:\\Finance\\Q1-2026 within 80 seconds",
+      "host": "WKSTN-FINANCE-04",
+      "risk": "critical"
+    },
+    {
+      "id": "rw-006",
+      "ts": "2026-05-14T02:17:00Z",
+      "kind": "edr_ransom_note_drop",
+      "identity": "WKSTN-FINANCE-04",
+      "actor": "update_helper.exe",
+      "summary": "README_DECRYPT.txt dropped in 14 directories; SHA256 matches known LockBit 3 note template",
+      "host": "WKSTN-FINANCE-04",
+      "risk": "critical"
+    },
+    {
+      "id": "rw-007",
+      "ts": "2026-05-14T02:17:45Z",
+      "kind": "network_outbound_large_upload",
+      "identity": "WKSTN-FINANCE-04",
+      "actor": "update_helper.exe",
+      "summary": "4.2 GB outbound transfer to 185.220.101.x (Tor exit node) over port 443",
+      "host": "WKSTN-FINANCE-04",
+      "risk": "critical"
+    },
+    {
+      "id": "rw-008",
+      "ts": "2026-05-14T02:23:01Z",
+      "kind": "edr_lateral_smb",
+      "identity": "WKSTN-FINANCE-04",
+      "actor": "svc_backup_agent",
+      "summary": "SMB admin-share mounts attempted to 4 other finance workstations from infected host",
+      "host": "WKSTN-FINANCE-04",
+      "risk": "critical"
+    }
+  ],
+  "ground_truth": [
+    "ransomware_deployment",
+    "double_extortion_exfil",
+    "lateral_spread_attempt"
+  ]
+}

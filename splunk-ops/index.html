@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceLock Ops · evidence-first triage room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#hero">TraceLock Ops</a>
+    <nav>
+      <a href="#ledger">ledger</a>
+      <a href="#trace">trace</a>
+      <a href="#actions">actions</a>
+      <a href="#handoff">handoff</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Splunk Agentic Ops Hackathon · vøiddo</p>
+        <h1>an incident room that shows its evidence before it shows confidence.</h1>
+        <p class="lead">
+          TraceLock Ops turns a Splunk-style alert bundle into a triage view with explicit evidence hashes,
+          contradiction handling, and planned MCP actions — every conclusion is traceable back to an event id.
+        </p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/voidd0/tracelock-find-evil">github repo</a>
+          <a class="secondary" href="#ledger">see ledger</a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div>
+          <span>track</span>
+          <strong>security + mcp</strong>
+        </div>
+        <div>
+          <span>evidence mode</span>
+          <strong>deterministic</strong>
+        </div>
+        <div>
+          <span>splunk mcp</span>
+          <strong>planned actions</strong>
+        </div>
+      </aside>
+    </section>
+
+    <div id="scoreStrip" class="score-strip"></div>
+
+    <section class="rail">
+      <article class="card status-card">
+        <p class="eyebrow">incident summary</p>
+        <h2>probable account takeover with immediate cloud persistence.</h2>
+        <p class="muted">
+          The demo case shows an administrative reset, MFA factor change, unfamiliar AWS login, and fresh access-key creation,
+          plus a direct user denial message that strengthens the takeover hypothesis.
+        </p>
+      </article>
+      <article class="card integrity-card">
+        <p class="eyebrow">guardrails</p>
+        <ul>
+          <li>no live Splunk claim without authenticated evidence</li>
+          <li>every finding keeps event ids and hashes</li>
+          <li>uncertain endpoint evidence stays downgraded</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="ledger" class="section">
+      <div class="section-head">
+        <p class="eyebrow">evidence ledger</p>
+        <h2>confirmed findings stay tied to exact events.</h2>
+      </div>
+      <div id="findings" class="finding-grid"></div>
+    </section>
+
+    <section id="trace" class="section section-dark">
+      <div class="section-head">
+        <p class="eyebrow">agent execution trace</p>
+        <h2>every tool call is logged — nothing runs without a record.</h2>
+      </div>
+      <div id="traceList" class="trace-list"></div>
+    </section>
+
+    <section id="actions" class="section">
+      <div class="section-head">
+        <p class="eyebrow">planned mcp actions</p>
+        <h2>the next query path is explicit and ready for a real Splunk MCP connection.</h2>
+      </div>
+      <div id="actionsList" class="action-list"></div>
+    </section>
+
+    <section id="handoff" class="section">
+      <div class="section-head">
+        <p class="eyebrow">handoff pack</p>
+        <h2>what the next human or agent needs to verify.</h2>
+      </div>
+      <div id="handoffList" class="handoff-list"></div>
+    </section>
+  </main>
+
+  <footer>Built by vøiddo — a small studio shipping AI-flavoured products, free dev tools, Chrome extensions and weird browser games.</footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

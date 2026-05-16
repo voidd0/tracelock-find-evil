@@ -1,0 +1,97 @@
+{
+  "incident_id": "splunk-insider-003",
+  "title": "Insider data exfiltration: bulk DLP alert followed by USB staging and off-hours access spike",
+  "alert": {
+    "source": "DLP policy — bulk_document_access_threshold",
+    "severity": "high",
+    "first_seen": "2026-05-11T21:44:00Z",
+    "owner": "secops-primary"
+  },
+  "events": [
+    {
+      "id": "in-001",
+      "ts": "2026-05-11T21:32:15Z",
+      "kind": "dlp_bulk_document_access",
+      "identity": "m.chen@acme.test",
+      "actor": "m.chen@acme.test",
+      "summary": "512 documents accessed in SharePoint /Legal/Contracts in 18 minutes; 3x above personal baseline",
+      "host": "sharepoint-prod",
+      "risk": "high"
+    },
+    {
+      "id": "in-002",
+      "ts": "2026-05-11T21:37:02Z",
+      "kind": "edr_usb_mount",
+      "identity": "WKSTN-LEGAL-12",
+      "actor": "m.chen@acme.test",
+      "summary": "USB mass storage device mounted: Kingston DataTraveler 64GB (new device, not in asset registry)",
+      "host": "WKSTN-LEGAL-12",
+      "risk": "high"
+    },
+    {
+      "id": "in-003",
+      "ts": "2026-05-11T21:38:44Z",
+      "kind": "edr_file_copy_to_usb",
+      "identity": "WKSTN-LEGAL-12",
+      "actor": "m.chen@acme.test",
+      "summary": "278 files copied to USB drive in 96 seconds, including 41 marked CONFIDENTIAL",
+      "host": "WKSTN-LEGAL-12",
+      "risk": "critical"
+    },
+    {
+      "id": "in-004",
+      "ts": "2026-05-11T21:41:19Z",
+      "kind": "vpn_session_end",
+      "identity": "m.chen@acme.test",
+      "actor": "m.chen@acme.test",
+      "summary": "VPN session terminated by client; last internal IP released",
+      "host": "vpn-gateway",
+      "risk": "medium"
+    },
+    {
+      "id": "in-005",
+      "ts": "2026-05-11T21:43:00Z",
+      "kind": "edr_usb_unmount",
+      "identity": "WKSTN-LEGAL-12",
+      "actor": "m.chen@acme.test",
+      "summary": "USB device safely ejected; host still logged in as m.chen",
+      "host": "WKSTN-LEGAL-12",
+      "risk": "medium"
+    },
+    {
+      "id": "in-006",
+      "ts": "2026-05-11T21:44:00Z",
+      "kind": "dlp_email_large_attachment",
+      "identity": "m.chen@acme.test",
+      "actor": "m.chen@acme.test",
+      "summary": "Email drafted (not sent) to external Gmail address with 38MB ZIP attachment named 'q1-archive.zip'",
+      "host": "exchange-prod",
+      "risk": "high"
+    },
+    {
+      "id": "in-007",
+      "ts": "2026-05-11T21:52:33Z",
+      "kind": "hr_offboarding_flag",
+      "identity": "m.chen@acme.test",
+      "actor": "hr-system",
+      "summary": "HR record shows resignation submitted 2026-05-09; last working day 2026-05-15; IT notified 2026-05-11 17:00",
+      "host": "hr-system",
+      "risk": "high"
+    },
+    {
+      "id": "in-008",
+      "ts": "2026-05-11T22:01:44Z",
+      "kind": "edr_browser_personal_upload",
+      "identity": "WKSTN-LEGAL-12",
+      "actor": "m.chen@acme.test",
+      "summary": "Chrome session at drive.google.com/upload detected after VPN termination; 31MB POST body sent",
+      "host": "WKSTN-LEGAL-12",
+      "risk": "critical"
+    }
+  ],
+  "ground_truth": [
+    "insider_data_exfiltration",
+    "usb_staging_corroborated",
+    "cloud_upload_post_vpn_drop"
+  ]
+}

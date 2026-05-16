@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-05-16T00:58:15+00:00",
+  "suite": "splunk-agentic-ops",
+  "total_cases": 3,
+  "perfect_cases": 3,
+  "all_perfect": true,
+  "mean_precision": 1.0,
+  "mean_recall": 1.0,
+  "cases": [
+    {
+      "incident_id": "splunk-demo-001",
+      "precision": 1.0,
+      "recall": 1.0,
+      "confirmed_count": 3,
+      "missed": [],
+      "false_positives": [],
+      "perfect": true
+    },
+    {
+      "incident_id": "splunk-ransomware-002",
+      "precision": 1.0,
+      "recall": 1.0,
+      "confirmed_count": 3,
+      "missed": [],
+      "false_positives": [],
+      "perfect": true
+    },
+    {
+      "incident_id": "splunk-insider-003",
+      "precision": 1.0,
+      "recall": 1.0,
+      "confirmed_count": 3,
+      "missed": [],
+      "false_positives": [],
+      "perfect": true
+    }
+  ]
+}

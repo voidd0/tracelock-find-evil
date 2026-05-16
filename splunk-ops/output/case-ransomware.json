@@ -1,0 +1,218 @@
+{
+  "generated_at": "2026-05-16T00:58:15+00:00",
+  "incident_id": "splunk-ransomware-002",
+  "mode": "splunk_support_demo_fixture",
+  "integrity": {
+    "case_sha256": "e91364dad7320a2a6904b20cb06b9fd96cff373abd87b7aa74001ef09a5b67bd",
+    "live_splunk_connected": false,
+    "writes_to_splunk": false,
+    "destructive_tools_exposed": false,
+    "splunk_mcp": {
+      "splunk_mcp_available": false,
+      "splunk_url_set": false,
+      "splunk_token_set": false,
+      "note": "stub mode — SPLUNK_URL and SPLUNK_TOKEN not set; set them for authenticated MCP calls"
+    }
+  },
+  "findings": [
+    {
+      "kind": "ransomware_deployment",
+      "title": "shadow copy destruction followed by mass file encryption confirms active ransomware deployment",
+      "confidence": "high",
+      "event_ids": [
+        "rw-001",
+        "rw-002",
+        "rw-005",
+        "rw-006"
+      ],
+      "evidence_hashes": [
+        "b749e541ccf64524",
+        "82678e8dfbdb28df",
+        "8da57d4a4fb1e908",
+        "063af0225d9aaeb0"
+      ],
+      "self_check": "shadow deletion and bcdedit disable recovery are pre-encryption staging; file rename spike corroborates",
+      "status": "confirmed"
+    },
+    {
+      "kind": "double_extortion_exfil",
+      "title": "large outbound transfer to Tor exit node suggests double-extortion data staging before encryption lock",
+      "confidence": "high",
+      "event_ids": [
+        "rw-004",
+        "rw-007",
+        "rw-003"
+      ],
+      "evidence_hashes": [
+        "5fd33028f5b078fc",
+        "0d65f7885a7ee775",
+        "a6e2fe6e315319e6"
+      ],
+      "self_check": "C2 beacon to newly registered domain followed by 4.2 GB transfer; ransom note SHA matches known LockBit template",
+      "status": "confirmed"
+    },
+    {
+      "kind": "lateral_spread_attempt",
+      "title": "SMB admin-share mounting to adjacent finance workstations indicates worm-style lateral spread",
+      "confidence": "high",
+      "event_ids": [
+        "rw-008",
+        "rw-001"
+      ],
+      "evidence_hashes": [
+        "7a16727d732d4aa3",
+        "b749e541ccf64524"
+      ],
+      "self_check": "lateral SMB from infected host using same service account context as initial vssadmin execution",
+      "status": "confirmed"
+    }
+  ],
+  "planned_mcp_actions": [
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=endpoint host=WKSTN-FINANCE-04 source=WinEventLog:* EventCode=4104 earliest=-2h | stats count by ScriptBlockText",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=endpoint host=WKSTN-FINANCE-04 source=WinEventLog:* EventCode=4104 earliest=-2h | stats count by ScriptBlockText",
+        "earliest": "-2h",
+        "latest": "now",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=network dest_ip=185.220.101.0/24 OR dest_ip=185.220.102.0/24 earliest=-24h | stats sum(bytes_out) by src_ip, dest_ip",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=network dest_ip=185.220.101.0/24 OR dest_ip=185.220.102.0/24 earliest=-24h | stats sum(bytes_out) by src_ip, dest_ip",
+        "earliest": "-24h",
+        "latest": "now",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.notable_update",
+      "query": "update event_id=splunk-ransomware-002 status=escalated",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "event_id": "splunk-ransomware-002",
+        "status": "escalated",
+        "owner": "endpoint-ir",
+        "comment": "TraceLock Ops: ransomware_deployment confirmed + lateral_spread_attempt active; isolate WKSTN-FINANCE-04 immediately."
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    }
+  ],
+  "handoff": {
+    "summary": "Shadow copy destruction, bcdedit recovery disable, and mass file encryption confirm active ransomware. Immediate containment of WKSTN-FINANCE-04 is required to prevent lateral spread via SMB admin-share.",
+    "confirmed_count": 3,
+    "gaps_count": 0,
+    "recommended_owner": "endpoint-ir",
+    "next_human_questions": [
+      "Has WKSTN-FINANCE-04 been isolated from the network yet?",
+      "Were any other finance workstations already encrypted before lateral SMB was blocked?",
+      "What was the initial access vector for svc_backup_agent credential compromise?"
+    ]
+  },
+  "score": {
+    "truth_items": [
+      "double_extortion_exfil",
+      "lateral_spread_attempt",
+      "ransomware_deployment"
+    ],
+    "confirmed_items": [
+      "double_extortion_exfil",
+      "lateral_spread_attempt",
+      "ransomware_deployment"
+    ],
+    "missed": [],
+    "false_positives": [],
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "execution_log": [
+    {
+      "ts": "2026-05-16T00:58:15+00:00",
+      "tool": "fixture_loader",
+      "result": "loaded Splunk-style incident bundle",
+      "count": 8
+    },
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=endpoint host=WKSTN-FINANCE-04 source=WinEventLog:* EventCode=4104 earliest=-2h | stats count by ScriptBlockText",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=endpoint host=WKSTN-FINANCE-04 source=WinEventLog:* EventCode=4104 earliest=-2h | stats count by ScriptBlockText",
+        "earliest": "-2h",
+        "latest": "now",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=network dest_ip=185.220.101.0/24 OR dest_ip=185.220.102.0/24 earliest=-24h | stats sum(bytes_out) by src_ip, dest_ip",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=network dest_ip=185.220.101.0/24 OR dest_ip=185.220.102.0/24 earliest=-24h | stats sum(bytes_out) by src_ip, dest_ip",
+        "earliest": "-24h",
+        "latest": "now",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.notable_update",
+      "query": "update event_id=splunk-ransomware-002 status=escalated",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "event_id": "splunk-ransomware-002",
+        "status": "escalated",
+        "owner": "endpoint-ir",
+        "comment": "TraceLock Ops: ransomware_deployment confirmed + lateral_spread_attempt active; isolate WKSTN-FINANCE-04 immediately."
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "ts": "2026-05-16T00:58:15+00:00",
+      "tool": "triage_pass_one",
+      "result": "generated ransomware findings + dispatched MCP tools",
+      "count": 3
+    },
+    {
+      "ts": "2026-05-16T00:58:15+00:00",
+      "tool": "self_correction",
+      "result": "downgraded unsupported interpretations and preserved gaps"
+    }
+  ]
+}

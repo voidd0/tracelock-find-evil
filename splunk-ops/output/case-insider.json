@@ -1,0 +1,216 @@
+{
+  "generated_at": "2026-05-16T00:58:15+00:00",
+  "incident_id": "splunk-insider-003",
+  "mode": "splunk_support_demo_fixture",
+  "integrity": {
+    "case_sha256": "7761c273e1fd0ead0b2428229d3caab5420f1dca5778c2fbed72c45f07681571",
+    "live_splunk_connected": false,
+    "writes_to_splunk": false,
+    "destructive_tools_exposed": false,
+    "splunk_mcp": {
+      "splunk_mcp_available": false,
+      "splunk_url_set": false,
+      "splunk_token_set": false,
+      "note": "stub mode — SPLUNK_URL and SPLUNK_TOKEN not set; set them for authenticated MCP calls"
+    }
+  },
+  "findings": [
+    {
+      "kind": "insider_data_exfiltration",
+      "title": "bulk document access plus USB staging of CONFIDENTIAL files confirms intentional insider data exfiltration",
+      "confidence": "high",
+      "event_ids": [
+        "in-001",
+        "in-006",
+        "in-002",
+        "in-003"
+      ],
+      "evidence_hashes": [
+        "36c5ae35726f979d",
+        "4acf424f78c6817b",
+        "ff42efb48236b44f",
+        "9848c33424db866c"
+      ],
+      "self_check": "512 documents accessed in 18 minutes followed by 278 files copied to unregistered USB device; 41 marked CONFIDENTIAL",
+      "status": "confirmed"
+    },
+    {
+      "kind": "usb_staging_corroborated",
+      "title": "USB copy and HR offboarding record together strengthen intentional staging hypothesis",
+      "confidence": "high",
+      "event_ids": [
+        "in-003",
+        "in-007"
+      ],
+      "evidence_hashes": [
+        "9848c33424db866c",
+        "c8b9767852c23abf"
+      ],
+      "self_check": "employee resignation 2 days prior + IT access still active + USB copy of CONFIDENTIAL docs is unlikely to be accidental",
+      "status": "confirmed"
+    },
+    {
+      "kind": "cloud_upload_post_vpn_drop",
+      "title": "personal Google Drive upload after VPN termination suggests secondary exfil channel",
+      "confidence": "high",
+      "event_ids": [
+        "in-008",
+        "in-004"
+      ],
+      "evidence_hashes": [
+        "9dae304f15ff9d9c",
+        "f16dfaa16900d1ae"
+      ],
+      "self_check": "31MB POST to drive.google.com/upload detected after corporate VPN was dropped; DLP email draft also exists",
+      "status": "confirmed"
+    }
+  ],
+  "planned_mcp_actions": [
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=dlp user=m.chen@acme.test earliest=-7d | stats count, sum(file_count) by action, sensitivity_label",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=dlp user=m.chen@acme.test earliest=-7d | stats count, sum(file_count) by action, sensitivity_label",
+        "earliest": "-7d",
+        "latest": "now",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=endpoint host=WKSTN-LEGAL-12 EventCode=6416 earliest=-24h | table TimeCreated, DeviceDescription, SubjectUserName",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=endpoint host=WKSTN-LEGAL-12 EventCode=6416 earliest=-24h | table TimeCreated, DeviceDescription, SubjectUserName",
+        "earliest": "-24h",
+        "latest": "now",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.notable_update",
+      "query": "update event_id=splunk-insider-003 status=escalated",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "event_id": "splunk-insider-003",
+        "status": "escalated",
+        "owner": "dlp-legal",
+        "comment": "TraceLock Ops: insider_data_exfiltration confirmed; disable m.chen access immediately and preserve WKSTN-LEGAL-12 disk image."
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    }
+  ],
+  "handoff": {
+    "summary": "Bulk DLP access, USB staging of 278 CONFIDENTIAL files, and personal cloud upload after VPN drop confirm intentional insider exfiltration. HR record shows active resignation and IT access was still live.",
+    "confirmed_count": 3,
+    "gaps_count": 0,
+    "recommended_owner": "dlp-legal",
+    "next_human_questions": [
+      "Was the USB device physically recovered before the employee left the building?",
+      "What files specifically were included in the 31MB Google Drive upload?",
+      "Has legal hold been placed on m.chen mailbox and SharePoint access logs?"
+    ]
+  },
+  "score": {
+    "truth_items": [
+      "cloud_upload_post_vpn_drop",
+      "insider_data_exfiltration",
+      "usb_staging_corroborated"
+    ],
+    "confirmed_items": [
+      "cloud_upload_post_vpn_drop",
+      "insider_data_exfiltration",
+      "usb_staging_corroborated"
+    ],
+    "missed": [],
+    "false_positives": [],
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "execution_log": [
+    {
+      "ts": "2026-05-16T00:58:15+00:00",
+      "tool": "fixture_loader",
+      "result": "loaded Splunk-style incident bundle",
+      "count": 8
+    },
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=dlp user=m.chen@acme.test earliest=-7d | stats count, sum(file_count) by action, sensitivity_label",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=dlp user=m.chen@acme.test earliest=-7d | stats count, sum(file_count) by action, sensitivity_label",
+        "earliest": "-7d",
+        "latest": "now",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=endpoint host=WKSTN-LEGAL-12 EventCode=6416 earliest=-24h | table TimeCreated, DeviceDescription, SubjectUserName",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=endpoint host=WKSTN-LEGAL-12 EventCode=6416 earliest=-24h | table TimeCreated, DeviceDescription, SubjectUserName",
+        "earliest": "-24h",
+        "latest": "now",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.notable_update",
+      "query": "update event_id=splunk-insider-003 status=escalated",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "event_id": "splunk-insider-003",
+        "status": "escalated",
+        "owner": "dlp-legal",
+        "comment": "TraceLock Ops: insider_data_exfiltration confirmed; disable m.chen access immediately and preserve WKSTN-LEGAL-12 disk image."
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "ts": "2026-05-16T00:58:15+00:00",
+      "tool": "triage_pass_one",
+      "result": "generated insider exfil findings + dispatched MCP tools",
+      "count": 3
+    },
+    {
+      "ts": "2026-05-16T00:58:15+00:00",
+      "tool": "self_correction",
+      "result": "downgraded unsupported interpretations and preserved gaps"
+    }
+  ]
+}

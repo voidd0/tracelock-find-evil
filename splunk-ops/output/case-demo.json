@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-05-16T00:58:15+00:00",
+  "incident_id": "splunk-demo-001",
+  "mode": "splunk_support_demo_fixture",
+  "integrity": {
+    "case_sha256": "1d268fd4cccee4ac19339df946b75864108b3c37315a210fb61878328e70f715",
+    "live_splunk_connected": false,
+    "writes_to_splunk": false,
+    "destructive_tools_exposed": false,
+    "splunk_mcp": {
+      "splunk_mcp_available": false,
+      "splunk_url_set": false,
+      "splunk_token_set": false,
+      "note": "stub mode — SPLUNK_URL and SPLUNK_TOKEN not set; set them for authenticated MCP calls"
+    }
+  },
+  "findings": [
+    {
+      "kind": "account_takeover_chain",
+      "title": "probable identity takeover chain from helpdesk reset to cloud access",
+      "confidence": "high",
+      "event_ids": [
+        "spl-001",
+        "spl-002",
+        "spl-003",
+        "spl-004"
+      ],
+      "evidence_hashes": [
+        "3025f917e83eb254",
+        "5a24a56bbd63aafb",
+        "40a17f631e6296ba",
+        "837ac50645d7aaec"
+      ],
+      "self_check": "reset and MFA change precede unfamiliar cloud access and credential creation",
+      "status": "confirmed"
+    },
+    {
+      "kind": "cloud_access_persistence",
+      "title": "new cloud credential plus bucket discovery suggests persistence and collection prep",
+      "confidence": "high",
+      "event_ids": [
+        "spl-004",
+        "spl-005"
+      ],
+      "evidence_hashes": [
+        "837ac50645d7aaec",
+        "c91a32d9e3e5be28"
+      ],
+      "self_check": "credential creation is corroborated by post-login reconnaissance activity",
+      "status": "confirmed"
+    },
+    {
+      "kind": "user_denial_corrob",
+      "title": "user statement contradicts the administrative reset story",
+      "confidence": "medium",
+      "event_ids": [
+        "spl-001",
+        "spl-006"
+      ],
+      "evidence_hashes": [
+        "3025f917e83eb254",
+        "f2f79120b4f350f4"
+      ],
+      "self_check": "the reporting user denies requesting help while admin changes already occurred",
+      "status": "confirmed"
+    },
+    {
+      "kind": "endpoint_gap",
+      "title": "endpoint remains inconclusive even though cloud evidence is strong",
+      "confidence": "low",
+      "event_ids": [
+        "spl-007"
+      ],
+      "evidence_hashes": [
+        "bca297c134db80b1"
+      ],
+      "self_check": "negative endpoint evidence should not erase the identity and cloud chain; keep it visible but subordinate to the stronger cloud identity chain",
+      "status": "needs-corroboration"
+    }
+  ],
+  "planned_mcp_actions": [
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=okta actor=helpdesk-temp earliest=-30m latest=+30m | stats count by target_user, src_ip",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=okta actor=helpdesk-temp earliest=-30m latest=+30m | stats count by target_user, src_ip",
+        "earliest": "-30m",
+        "latest": "+30m",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=cloudtrail user=daniel@acme.test earliest=2026-05-12T08:00:00Z latest=2026-05-12T09:00:00Z",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=cloudtrail user=daniel@acme.test earliest=2026-05-12T08:00:00Z latest=2026-05-12T09:00:00Z",
+        "earliest": "2026-05-12T08:00:00Z",
+        "latest": "2026-05-12T09:00:00Z",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.notable_update",
+      "query": "update event_id=splunk-demo-001 status=escalated",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "event_id": "splunk-demo-001",
+        "status": "escalated",
+        "owner": "cloud-ir",
+        "comment": "TraceLock Ops: account_takeover_chain confirmed (precision=1.0); escalating for cloud-ir containment."
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    }
+  ],
+  "handoff": {
+    "summary": "Account admin reset, MFA change, and new cloud credential creation form the current strongest takeover narrative.",
+    "confirmed_count": 3,
+    "gaps_count": 1,
+    "recommended_owner": "cloud-ir",
+    "next_human_questions": [
+      "Did helpdesk-temp perform similar resets for any other user in the same window?",
+      "Was the new IAM key used after creation for object read or exfiltration?",
+      "Can Daniel confirm travel details to strengthen impossible-travel context?"
+    ]
+  },
+  "score": {
+    "truth_items": [
+      "account_takeover_chain",
+      "cloud_access_persistence",
+      "user_denial_corrob"
+    ],
+    "confirmed_items": [
+      "account_takeover_chain",
+      "cloud_access_persistence",
+      "user_denial_corrob"
+    ],
+    "missed": [],
+    "false_positives": [],
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "execution_log": [
+    {
+      "ts": "2026-05-16T00:58:15+00:00",
+      "tool": "fixture_loader",
+      "result": "loaded Splunk-style incident bundle",
+      "count": 7
+    },
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=okta actor=helpdesk-temp earliest=-30m latest=+30m | stats count by target_user, src_ip",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=okta actor=helpdesk-temp earliest=-30m latest=+30m | stats count by target_user, src_ip",
+        "earliest": "-30m",
+        "latest": "+30m",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.search",
+      "query": "search index=cloudtrail user=daniel@acme.test earliest=2026-05-12T08:00:00Z latest=2026-05-12T09:00:00Z",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "spl": "search index=cloudtrail user=daniel@acme.test earliest=2026-05-12T08:00:00Z latest=2026-05-12T09:00:00Z",
+        "earliest": "2026-05-12T08:00:00Z",
+        "latest": "2026-05-12T09:00:00Z",
+        "rows": [],
+        "row_count": 0
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "tool": "splunk_mcp.notable_update",
+      "query": "update event_id=splunk-demo-001 status=escalated",
+      "status": "stub_no_auth",
+      "source": "stub_no_auth",
+      "latency_ms": 0,
+      "result": {
+        "note": "SPLUNK_URL and SPLUNK_TOKEN not set — stub response only",
+        "event_id": "splunk-demo-001",
+        "status": "escalated",
+        "owner": "cloud-ir",
+        "comment": "TraceLock Ops: account_takeover_chain confirmed (precision=1.0); escalating for cloud-ir containment."
+      },
+      "error": null,
+      "ts": "2026-05-16T00:58:15+00:00"
+    },
+    {
+      "ts": "2026-05-16T00:58:15+00:00",
+      "tool": "triage_pass_one",
+      "result": "generated initial findings + dispatched MCP tools",
+      "count": 4
+    },
+    {
+      "ts": "2026-05-16T00:58:15+00:00",
+      "tool": "self_correction",
+      "result": "downgraded unsupported interpretations and preserved gaps"
+    }
+  ]
+}
