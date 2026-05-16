@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-05-16T11:49:14+00:00",
+  "case_id": "ir-c2-004",
+  "mode": "read_only_defensive_demo",
+  "integrity": {
+    "case_sha256": "51427c3b7edab968f92a9c43b131a72f3e79c476519b80a8fa1e59b53246596b",
+    "writes_to_case": false,
+    "destructive_tools_exposed": false
+  },
+  "findings": [
+    {
+      "kind": "c2_beacon",
+      "title": "probable C2 beacon from wks-eng-22 to 45.142.212.100 (6 contacts over 25 min)",
+      "confidence": "high",
+      "event_ids": [
+        "g003",
+        "g004",
+        "g005",
+        "g006",
+        "g007",
+        "g008"
+      ],
+      "evidence_hashes": [
+        "f2dd4695c8f27ef0",
+        "5995fa38747e7b12",
+        "af22f89136be2005",
+        "6466e49065779282",
+        "095c66c6e6ce66df",
+        "242fae9c0de06fff"
+      ],
+      "self_check": "6 periodic network contacts to same external IP over 25 minutes — interval regularity indicates automated callback",
+      "status": "confirmed"
+    }
+  ],
+  "score": {
+    "truth_items": [
+      "c2_beacon"
+    ],
+    "confirmed_items": [
+      "c2_beacon"
+    ],
+    "false_positives": [],
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "execution_log": [
+    {
+      "ts": "2026-05-16T11:49:14+00:00",
+      "tool": "read_case",
+      "result": "loaded events",
+      "count": 8
+    },
+    {
+      "ts": "2026-05-16T11:49:14+00:00",
+      "tool": "pass_one",
+      "result": "initial findings",
+      "count": 1
+    },
+    {
+      "ts": "2026-05-16T11:49:14+00:00",
+      "tool": "self_correction",
+      "result": "corroboration pass complete",
+      "changed": 0
+    }
+  ]
+}

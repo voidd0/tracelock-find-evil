@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-16T00:44:37+00:00",
+  "generated_at": "2026-05-16T11:48:31+00:00",
   "case_id": "ir-lateral-002",
   "mode": "read_only_defensive_demo",
   "integrity": {
@@ -114,19 +114,19 @@
   },
   "execution_log": [
     {
-      "ts": "2026-05-16T00:44:37+00:00",
+      "ts": "2026-05-16T11:48:31+00:00",
       "tool": "read_case",
       "result": "loaded events",
       "count": 12
     },
     {
-      "ts": "2026-05-16T00:44:37+00:00",
+      "ts": "2026-05-16T11:48:31+00:00",
       "tool": "pass_one",
       "result": "initial findings",
       "count": 5
     },
     {
-      "ts": "2026-05-16T00:44:37+00:00",
+      "ts": "2026-05-16T11:48:31+00:00",
       "tool": "self_correction",
       "result": "corroboration pass complete",
       "changed": 2

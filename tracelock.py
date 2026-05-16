@@ -115,6 +115,30 @@ def pass_one(case: dict) -> tuple[list[dict], list[dict]]:
             by_id
         ))
 
+    # C2 beaconing: ≥4 network contacts from same host to same dest_ip spanning ≥5 minutes
+    beacon_by_dest: dict[tuple, list[dict]] = defaultdict(list)
+    for e in events:
+        if e.get("type") == "network" and e.get("dest_ip"):
+            beacon_by_dest[(e.get("host"), e.get("dest_ip"))].append(e)
+    for (host, dest_ip), rows in beacon_by_dest.items():
+        if len(rows) >= 4:
+            try:
+                ts_list = [datetime.fromisoformat(r["ts"].replace("Z", "+00:00")) for r in rows]
+                spread_secs = (max(ts_list) - min(ts_list)).total_seconds()
+            except Exception:
+                spread_secs = 0
+            if spread_secs >= 300:
+                event_ids = [r["id"] for r in rows]
+                spread_min = int(spread_secs / 60)
+                findings.append(finding(
+                    "c2_beacon",
+                    f"probable C2 beacon from {host} to {dest_ip} ({len(rows)} contacts over {spread_min} min)",
+                    "high",
+                    event_ids,
+                    f"{len(rows)} periodic network contacts to same external IP over {spread_min} minutes — interval regularity indicates automated callback",
+                    by_id
+                ))
+
     logs.append({"ts": now(), "tool": "pass_one", "result": "initial findings", "count": len(findings)})
     return findings, logs
 

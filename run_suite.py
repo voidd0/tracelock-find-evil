@@ -50,7 +50,7 @@ def run_suite(cases_dir: Path, out_dir: Path) -> dict:
     report = {
         "generated_at": now(),
         "agent": "Tracelock Evidence Ladder",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "mode": "read_only_defensive",
         "summary": {
             "total_cases": n,

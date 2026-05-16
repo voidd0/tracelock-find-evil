@@ -1,0 +1,15 @@
+{
+  "case_id": "ir-c2-004",
+  "description": "Malware implant installed via phishing dropper beacons out to attacker C2 server at regular intervals",
+  "ground_truth": ["c2_beacon"],
+  "events": [
+    {"id": "g001", "ts": "2026-05-14T08:03:11Z", "type": "process", "source_ip": null, "user": "p.huang", "host": "wks-eng-22", "detail": "winword.exe spawned cmd.exe /c powershell -enc JABzAD0..."},
+    {"id": "g002", "ts": "2026-05-14T08:03:45Z", "type": "process", "source_ip": null, "user": "p.huang", "host": "wks-eng-22", "detail": "powershell.exe wrote C:\\Users\\p.huang\\AppData\\Roaming\\svcupd.exe (428KB)"},
+    {"id": "g003", "ts": "2026-05-14T08:04:01Z", "type": "network", "source_ip": null, "dest_ip": "45.142.212.100", "user": "p.huang", "host": "wks-eng-22", "detail": "HTTPS beacon to 45.142.212.100:443 — 312 bytes out / 48 bytes in"},
+    {"id": "g004", "ts": "2026-05-14T08:09:03Z", "type": "network", "source_ip": null, "dest_ip": "45.142.212.100", "user": "p.huang", "host": "wks-eng-22", "detail": "HTTPS beacon to 45.142.212.100:443 — 312 bytes out / 48 bytes in"},
+    {"id": "g005", "ts": "2026-05-14T08:14:05Z", "type": "network", "source_ip": null, "dest_ip": "45.142.212.100", "user": "p.huang", "host": "wks-eng-22", "detail": "HTTPS beacon to 45.142.212.100:443 — 312 bytes out / 48 bytes in"},
+    {"id": "g006", "ts": "2026-05-14T08:19:07Z", "type": "network", "source_ip": null, "dest_ip": "45.142.212.100", "user": "p.huang", "host": "wks-eng-22", "detail": "HTTPS beacon to 45.142.212.100:443 — 312 bytes out / 48 bytes in"},
+    {"id": "g007", "ts": "2026-05-14T08:24:09Z", "type": "network", "source_ip": null, "dest_ip": "45.142.212.100", "user": "p.huang", "host": "wks-eng-22", "detail": "HTTPS beacon to 45.142.212.100:443 — 312 bytes out / 48 bytes in"},
+    {"id": "g008", "ts": "2026-05-14T08:29:11Z", "type": "network", "source_ip": null, "dest_ip": "45.142.212.100", "user": "p.huang", "host": "wks-eng-22", "detail": "HTTPS beacon to 45.142.212.100:443 — 386 bytes out / 1024 bytes in (task received)"}
+  ]
+}
