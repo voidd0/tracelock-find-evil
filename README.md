@@ -1,5 +1,9 @@
 # TraceLock
 
+> **Archived.** This repository is our entry for the FIND EVIL! hackathon in May 2026, with an extension for Splunk Agentic Ops. The live demo links below no longer work, and the code is not maintained. It stays public as a record of what we built.
+>
+> What we work on now: data scrapers on the Apify Store ([voiddo.com/scrapers](https://voiddo.com/scrapers/?src=gh)), data to order ([voiddo.com/data](https://voiddo.com/data/?src=gh)) and small command line tools ([voiddo.com/packages](https://voiddo.com/packages/?src=gh)).
+
 TraceLock is a defensive FIND EVIL! build: a read-only incident-response agent harness that turns case events into evidence-backed findings, catches weak claims, and re-runs a focused second pass when the first analysis leaves gaps.
 
 It is intentionally small, reproducible, and audit-heavy. Every finding has:
